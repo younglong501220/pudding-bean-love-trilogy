@@ -22,14 +22,14 @@ export default function App() {
   const [isAlbumOpen, setIsAlbumOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  // Couple Profile (Canon default: 一二 & 布布)
+  // Couple profile (default: 布丁 & 豆豆)
   const [couple, setCouple] = useState<CoupleProfile>({
-    character1Name: '一二',
+    character1Name: '布丁',
     character1Emoji: '🐼',
-    character1Title: '圓滾白熊貓 · Dudu',
-    character2Name: '布布',
+    character1Title: '奶油色小兔 · Pudding',
+    character2Name: '豆豆',
     character2Emoji: '🐻',
-    character2Title: '暖心小棕熊 · Bubu',
+    character2Title: '暖心小狸貓 · Bean',
   });
 
   // Game Stats
@@ -181,7 +181,7 @@ export default function App() {
 
       {/* Clean quiet footer */}
       <footer className="w-full max-w-lg text-center py-4 text-xs text-[#8d6b6b] z-10 flex items-center justify-center gap-2">
-        <span>一二 🐼（Dudu） & 布布 🐻（Bubu） 戀愛冒險</span>
+        <span>布丁 🐰（Pudding） & 豆豆 🦝（Bean） 戀愛冒險</span>
         <span aria-hidden="true">·</span>
         <span>甜蜜暖心和好大作戰</span>
       </footer>

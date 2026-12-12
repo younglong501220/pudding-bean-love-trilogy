@@ -1,8 +1,8 @@
 import React from 'react';
 import { Heart, Sparkles, BookHeart, UserPen, Play } from 'lucide-react';
 import { CoupleProfile } from '../types/game';
-import { DuduAvatar, BubuAvatar } from './BubuDuduAvatars';
-import { bubuDuduCover } from '../assets/images';
+import { BunnyAvatar, TanukiAvatar } from './PairAvatars';
+import { pairCover } from '../assets/images';
 
 interface TitleMenuProps {
   couple: CoupleProfile;
@@ -22,7 +22,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       {/* Editorial Chapter Indicator (No pill) */}
       <div className="text-xs uppercase tracking-wider text-[#c9184a] font-semibold mb-2 flex items-center justify-center gap-1.5">
         <Sparkles className="w-3.5 h-3.5" />
-        <span>一二 ＆ 布布·甜蜜日常戀愛互動小品</span>
+        <span>布丁 ＆ 豆豆·甜蜜日常戀愛互動小品</span>
       </div>
 
       <h1 className="text-2xl sm:text-3xl font-extrabold text-[#c9184a] tracking-tight mb-3 text-balance">
@@ -37,19 +37,19 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
         快來完成 3 道默契關卡，收集心意、化解怒氣，幫他們重新緊緊擁抱在一起吧！
       </p>
 
-      {/* Hero Illustration Card featuring Bubu & Dudu */}
+      {/* Hero illustration card */}
       <div className="w-full max-w-sm rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-200/50 mb-6 bg-gradient-to-b from-pink-100 to-rose-50 relative group">
         <img
-          src={bubuDuduCover}
-          alt="一二和布布甜蜜下午茶"
+          src={pairCover}
+          alt="布丁和豆豆甜蜜下午茶"
           className="w-full aspect-square object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent p-4 text-white text-left">
-          <div className="text-xs font-medium opacity-90">經典造型·布布與一二</div>
+          <div className="text-xs font-medium opacity-90">原創角色·布丁與豆豆</div>
           <div className="text-sm font-bold flex items-center gap-1">
-            <span>{couple.character1Name} (Dudu)</span>
+            <span>{couple.character1Name} (Pudding)</span>
             <span>❤️</span>
-            <span>{couple.character2Name} (Bubu)</span>
+            <span>{couple.character2Name} (Bean)</span>
           </div>
         </div>
       </div>
@@ -58,11 +58,11 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       <div className="grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
         <div className="bg-white/90 p-3.5 rounded-2xl border-2 border-pink-200 shadow-sm flex flex-col items-center text-center">
           <div className="w-16 h-16 flex items-center justify-center mb-1">
-            <DuduAvatar size={60} expression="tongue" />
+            <BunnyAvatar size={60} expression="tongue" />
           </div>
           <div className="font-bold text-sm text-[#c9184a]">{couple.character1Name}</div>
           <div className="text-[11px] text-[#8d6b6b] mt-1 leading-snug">
-            圓滾白熊貓 · 黑耳朵粉腮紅
+            奶油色小兔 · 長耳朵粉腮紅
             <br />
             俏皮吐舌，最愛珍珠奶茶與洋芋片
           </div>
@@ -70,11 +70,11 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
 
         <div className="bg-white/90 p-3.5 rounded-2xl border-2 border-pink-200 shadow-sm flex flex-col items-center text-center">
           <div className="w-16 h-16 flex items-center justify-center mb-1">
-            <BubuAvatar size={60} expression="smile" />
+            <TanukiAvatar size={60} expression="smile" />
           </div>
           <div className="font-bold text-sm text-[#c9184a]">{couple.character2Name}</div>
           <div className="text-[11px] text-[#8d6b6b] mt-1 leading-snug">
-            暖心小棕熊 · 蜜桃色大腮紅
+            暖心小狸貓 · 黑眼罩大尾巴
             <br />
             溫柔寵溺，總是隨時投餵滿滿點心
           </div>
@@ -91,7 +91,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
         <div className="flex items-center gap-2">
           <span className="font-bold text-[#c9184a]">第二部</span>
           <span>·</span>
-          <span>接住滿滿的愛：操控布布接取 100 點一二投出的零食與愛心能量</span>
+          <span>接住滿滿的愛：操控豆豆接取 100 點布丁投出的零食與愛心能量</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="font-bold text-[#c9184a]">第三部</span>

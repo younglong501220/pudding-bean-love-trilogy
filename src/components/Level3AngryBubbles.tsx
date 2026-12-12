@@ -3,7 +3,7 @@ import { Sparkles, Flame, Clock } from 'lucide-react';
 import { CoupleProfile } from '../types/game';
 import { sound } from '../utils/audio';
 import { fireConfetti } from '../utils/confetti';
-import { DuduAvatar, BubuAvatar } from './BubuDuduAvatars';
+import { BunnyAvatar, TanukiAvatar } from './PairAvatars';
 
 interface Level3AngryBubblesProps {
   couple: CoupleProfile;
@@ -25,7 +25,7 @@ const GRUMPY_QUOTES = [
   { emoji: '😾', grump: '不理你啦！', sweet: '其實在等你抱我🥺' },
   { emoji: '🥔', grump: '快餵洋芋片！', sweet: '最喜歡你餵我了🥔' },
   { emoji: '🧋', grump: '珍奶不分你！', sweet: '第一口甜甜留給你喝🧋' },
-  { emoji: '🐻', grump: '走開啦笨熊！', sweet: '牽緊你的手不放💓' },
+  { emoji: '🦝', grump: '走開啦笨狸！', sweet: '牽緊你的手不放💓' },
   { emoji: '🐱', grump: '貓咪比較可愛！', sweet: '小貓跟你都好可愛🐱' },
   { emoji: '🎂', grump: '蛋糕被吃光了！', sweet: '一起吃草莓慶祝生日🎂' },
   { emoji: '💢', grump: '哼！大笨蛋！', sweet: '專屬於我的大笨蛋🥰' },
@@ -141,7 +141,7 @@ export const Level3AngryBubbles: React.FC<Level3AngryBubblesProps> = ({
       <div className="w-full text-center mb-2">
         <h2 className="text-xl font-bold text-[#c9184a] mb-1">第三關：消滅小脾氣</h2>
         <p className="text-xs text-[#7a5555]">
-          一二鼓起腮幫子生悶氣啦！點擊畫面中的生氣泡泡，化解所有的可愛小彆扭！
+          布丁鼓起腮幫子生悶氣啦！點擊畫面中的生氣泡泡，化解所有的可愛小彆扭！
         </p>
 
         {/* Tabular Numerals Unboxed Stats */}
@@ -173,8 +173,8 @@ export const Level3AngryBubbles: React.FC<Level3AngryBubblesProps> = ({
       >
         {/* Soft watermark avatars */}
         <div className="absolute inset-0 flex items-center justify-center gap-8 opacity-15 pointer-events-none">
-          <DuduAvatar size={90} expression="pout" />
-          <BubuAvatar size={90} expression="open" />
+          <BunnyAvatar size={90} expression="pout" />
+          <TanukiAvatar size={90} expression="open" />
         </div>
 
         {/* Floating Grumpy Bubbles */}
@@ -218,9 +218,9 @@ export const Level3AngryBubbles: React.FC<Level3AngryBubblesProps> = ({
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/70 backdrop-blur-xs animate-fadeIn z-30 p-4">
             {/* Cute Couple Avatars approaching each other */}
             <div className="flex items-center gap-3 mb-2 animate-bounce">
-              <DuduAvatar size={48} expression="happy" />
+              <BunnyAvatar size={48} expression="happy" />
               <span className="text-xl text-[#c9184a]">💕</span>
-              <BubuAvatar size={48} expression="happy" />
+              <TanukiAvatar size={48} expression="happy" />
             </div>
 
             <div className="text-xs font-bold text-[#c9184a] tracking-wide mb-2 flex items-center gap-1">
@@ -245,7 +245,7 @@ export const Level3AngryBubbles: React.FC<Level3AngryBubblesProps> = ({
             </button>
 
             <p className="text-xs text-[#7a5555] font-semibold mt-2">
-              ✨ 點擊大愛心，給予最暖的熊熊抱抱 ✨
+              ✨ 點擊大愛心，給予最暖的大抱抱 ✨
             </p>
           </div>
         )}
@@ -253,7 +253,7 @@ export const Level3AngryBubbles: React.FC<Level3AngryBubblesProps> = ({
 
       <div className="text-xs text-[#8d6b6b] text-center">
         {showBigHeart
-          ? "一二與布布的心結已經解開，就差一個熱情的擁抱！"
+          ? "布丁與豆豆的心結已經解開，就差一個熱情的擁抱！"
           : "看到黑色生氣泡泡就趕緊戳爆它！"}
       </div>
     </div>

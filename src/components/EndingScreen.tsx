@@ -3,8 +3,8 @@ import { RotateCcw, Award, Share2, Sparkles, BookHeart } from 'lucide-react';
 import { CoupleProfile, GameStats } from '../types/game';
 import { sound } from '../utils/audio';
 import { fireConfetti } from '../utils/confetti';
-import { DuduAvatar, BubuAvatar } from './BubuDuduAvatars';
-import { bubuDuduHug } from '../assets/images';
+import { BunnyAvatar, TanukiAvatar } from './PairAvatars';
+import { pairHug } from '../assets/images';
 
 interface EndingScreenProps {
   couple: CoupleProfile;
@@ -54,14 +54,14 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
       <p className="text-xs sm:text-sm text-[#7a5555] leading-relaxed max-w-md mb-5">
         在你的默契協助下，所有小彆扭與小脾氣全都被暖暖化解啦！
         <br />
-        小熊貓一二和小棕熊布布緊緊抱在一起，今天也是無比甜蜜幸福的一天～✨
+        奶油兔布丁和小狸貓豆豆緊緊抱在一起，今天也是無比甜蜜幸福的一天～✨
       </p>
 
-      {/* Hero Victory Image featuring the authentic Bubu & Dudu Hug */}
+      {/* Hero victory image */}
       <div className="w-full max-w-sm rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-200/50 mb-6 bg-gradient-to-b from-pink-100 to-rose-50 relative group">
         <img
-          src={bubuDuduHug}
-          alt="一二和布布溫馨擁抱"
+          src={pairHug}
+          alt="布丁和豆豆溫馨擁抱"
           className="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent p-4 text-white text-left">
@@ -85,8 +85,8 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
             </h2>
           </div>
           <div className="flex items-center gap-1">
-            <DuduAvatar size={24} expression="happy" />
-            <BubuAvatar size={24} expression="happy" />
+            <BunnyAvatar size={24} expression="happy" />
+            <TanukiAvatar size={24} expression="happy" />
           </div>
         </div>
 
@@ -94,7 +94,7 @@ export const EndingScreen: React.FC<EndingScreenProps> = ({
           <div className="flex justify-between border-b border-pink-100 pb-1.5">
             <span className="text-[#8d6b6b]">認證眷侶</span>
             <span className="font-bold text-[#c9184a]">
-              {couple.character1Name}（Dudu 🐼）× {couple.character2Name}（Bubu 🐻）
+              {couple.character1Name}（Pudding 🐰）× {couple.character2Name}（Bean 🦝）
             </span>
           </div>
 

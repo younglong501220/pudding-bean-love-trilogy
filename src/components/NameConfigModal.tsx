@@ -24,15 +24,15 @@ export const NameConfigModal: React.FC<NameConfigModalProps> = ({
     e.preventDefault();
     onSave({
       ...couple,
-      character1Name: c1Name.trim() || '一二',
-      character2Name: c2Name.trim() || '布布',
+      character1Name: c1Name.trim() || '布丁',
+      character2Name: c2Name.trim() || '豆豆',
     });
     onClose();
   };
 
   const handleResetToDefault = () => {
-    setC1Name('一二');
-    setC2Name('布布');
+    setC1Name('布丁');
+    setC2Name('豆豆');
   };
 
   return (
@@ -53,13 +53,13 @@ export const NameConfigModal: React.FC<NameConfigModalProps> = ({
         </div>
 
         <p className="text-xs text-[#7a5555] mb-4 leading-relaxed">
-          您可以保留原創角色「一二」與「布布」，或是換成你與另一半的專屬暱稱，進行甜蜜通關！
+          您可以保留預設角色「布丁」與「豆豆」，或是換成你與另一半的專屬暱稱，進行甜蜜通關！
         </p>
 
         <form onSubmit={handleSave} className="space-y-4">
           <div>
             <label className="block text-xs font-bold text-[#c9184a] mb-1">
-              一二（Dudu · 圓滾白熊貓 🐼）
+              布丁（Pudding · 奶油色小兔 🐰）
             </label>
             <input
               type="text"
@@ -67,13 +67,13 @@ export const NameConfigModal: React.FC<NameConfigModalProps> = ({
               maxLength={8}
               onChange={(e) => setC1Name(e.target.value)}
               className="w-full px-3 py-2 bg-pink-50/60 border border-pink-200 rounded-xl text-sm text-[#592929] focus:outline-none focus:border-[#ff758f] focus:ring-1 focus:ring-[#ff758f]"
-              placeholder="例如：一二、小美、兔兔"
+              placeholder="例如：布丁、小美、兔兔"
             />
           </div>
 
           <div>
             <label className="block text-xs font-bold text-[#c9184a] mb-1">
-              布布（Bubu · 奶茶色小棕熊 🐻）
+              豆豆（Bean · 奶茶色小狸貓 🦝）
             </label>
             <input
               type="text"
@@ -81,7 +81,7 @@ export const NameConfigModal: React.FC<NameConfigModalProps> = ({
               maxLength={8}
               onChange={(e) => setC2Name(e.target.value)}
               className="w-full px-3 py-2 bg-pink-50/60 border border-pink-200 rounded-xl text-sm text-[#592929] focus:outline-none focus:border-[#ff758f] focus:ring-1 focus:ring-[#ff758f]"
-              placeholder="例如：布布、阿強、大熊"
+              placeholder="例如：豆豆、阿強、小狸"
             />
           </div>
 
@@ -92,7 +92,7 @@ export const NameConfigModal: React.FC<NameConfigModalProps> = ({
               className="text-xs text-[#8d6b6b] hover:text-[#c9184a] flex items-center gap-1 transition-colors"
             >
               <RotateCcw className="w-3 h-3" />
-              <span>恢復預設（一二 & 布布）</span>
+              <span>恢復預設（布丁 & 豆豆）</span>
             </button>
 
             <button

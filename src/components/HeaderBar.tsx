@@ -31,7 +31,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         onClick={() => onNavigate('MENU')}
         className="text-base sm:text-lg font-bold tracking-tight text-[#c9184a] hover:opacity-80 transition-opacity flex items-center gap-1.5"
       >
-        <span>一二和布布的戀愛冒險</span>
+        <span>布丁兔與豆豆狸的戀愛冒險</span>
       </button>
 
       {/* Zone 2: Clean navigation links */}

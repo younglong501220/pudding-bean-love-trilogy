@@ -1,12 +1,12 @@
 export type GameScreen = 'MENU' | 'LEVEL1' | 'LEVEL2' | 'LEVEL3' | 'ENDING';
 
 export interface CoupleProfile {
-  character1Name: string; // Default: 一二
+  character1Name: string; // Default: 布丁
   character1Emoji: string; // 🐼🎀
-  character1Title: string; // 樂觀小貓熊
-  character2Name: string; // Default: 布布
+  character1Title: string; // 樂觀奶油兔
+  character2Name: string; // Default: 豆豆
   character2Emoji: string; // 🐻❤️
-  character2Title: string; // 溫柔小棕熊
+  character2Title: string; // 溫柔小狸貓
 }
 
 export interface GameStats {

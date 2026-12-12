@@ -42,7 +42,7 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
   const [seconds, setSeconds] = useState(0);
   const [combo, setCombo] = useState(0);
 
-  // Basket properties (Bubu holding a blue snack bowl)
+  // Basket properties (Bean holding a blue snack bowl)
   const basketWidth = 84;
   const basketHeight = 56;
   const basketXRef = useRef(128);
@@ -140,45 +140,39 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
     }
   };
 
-  // Draw authentic Bubu on Canvas
-  const drawBubu = (ctx: CanvasRenderingContext2D, x: number, y: number) => {
+  // Draw Bean the tanuki on canvas
+  const drawTanuki = (ctx: CanvasRenderingContext2D, x: number, y: number) => {
     ctx.save();
 
-    // 1. Bear Ears
-    // Left Ear
-    ctx.fillStyle = '#a47551';
+    // 1. Pointed tanuki ears
+    ctx.fillStyle = '#8b6b4a';
     ctx.strokeStyle = '#2d221e';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(x + 16, y + 8, 9, 0, Math.PI * 2);
+    ctx.moveTo(x + 10, y + 14); ctx.lineTo(x + 14, y - 4); ctx.lineTo(x + 26, y + 8); ctx.closePath();
+    ctx.moveTo(x + basketWidth - 10, y + 14); ctx.lineTo(x + basketWidth - 14, y - 4); ctx.lineTo(x + basketWidth - 26, y + 8); ctx.closePath();
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#835634';
-    ctx.beginPath();
-    ctx.arc(x + 16, y + 8, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Right Ear
-    ctx.fillStyle = '#a47551';
-    ctx.beginPath();
-    ctx.arc(x + basketWidth - 16, y + 8, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    ctx.fillStyle = '#835634';
-    ctx.beginPath();
-    ctx.arc(x + basketWidth - 16, y + 8, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 2. Chubby Head & Upper Body
-    ctx.fillStyle = '#cf9f76'; // Signature milk-tea brown
+    // 2. Chubby head & upper body
+    ctx.fillStyle = '#a9825c';
     ctx.strokeStyle = '#2d221e';
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.roundRect(x + 6, y + 6, basketWidth - 12, basketHeight - 10, 18);
     ctx.fill();
     ctx.stroke();
+
+    // Dark eye-mask patches and cream muzzle
+    ctx.fillStyle = '#5b4332';
+    ctx.beginPath();
+    ctx.ellipse(x + 27, y + 21, 8, 6, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(x + basketWidth - 27, y + 21, 8, 6, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#f3e3c8';
+    ctx.beginPath();
+    ctx.ellipse(x + basketWidth / 2, y + 27, 11, 7, 0, 0, Math.PI * 2);
+    ctx.fill();
 
     // 3. Signature Peach-Orange Cheeks
     ctx.fillStyle = '#ffb076';
@@ -190,8 +184,8 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
     ctx.ellipse(x + basketWidth - 18, y + 26, 7, 5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 4. Black bead eyes
-    ctx.fillStyle = '#2d221e';
+    // 4. Bright eyes inside the mask
+    ctx.fillStyle = '#fdf6e3';
     ctx.beginPath();
     ctx.arc(x + 27, y + 22, 3, 0, Math.PI * 2);
     ctx.arc(x + basketWidth - 27, y + 22, 3, 0, Math.PI * 2);
@@ -215,7 +209,7 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
     ctx.arc(midX + 3.5, y + 25, 3.5, 0.1, Math.PI * 0.9);
     ctx.stroke();
 
-    // 6. Holding the Blue Snack Bowl (from photo 3)
+    // 6. Holding the blue snack bowl
     ctx.fillStyle = '#70a1ff';
     ctx.strokeStyle = '#2d221e';
     ctx.lineWidth = 2;
@@ -224,8 +218,8 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
     ctx.fill();
     ctx.stroke();
 
-    // Tiny bear paws holding the rim
-    ctx.fillStyle = '#cf9f76';
+    // Tiny paws holding the rim
+    ctx.fillStyle = '#a9825c';
     ctx.beginPath();
     ctx.arc(x + 15, y + 36, 4.5, 0, Math.PI * 2);
     ctx.arc(x + basketWidth - 15, y + 36, 4.5, 0, Math.PI * 2);
@@ -338,8 +332,8 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
         }
       }
 
-      // 5. Draw Bubu Catcher
-      drawBubu(ctx, currentBasketX, basketY);
+      // 5. Draw tanuki catcher
+      drawTanuki(ctx, currentBasketX, basketY);
 
       if (!isClearedRef.current) {
         animFrameRef.current = requestAnimationFrame(render);
@@ -401,7 +395,7 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
       <div className="w-full text-center mb-2">
         <h2 className="text-xl font-bold text-[#c9184a] mb-1">第二關：接住滿滿的愛</h2>
         <p className="text-xs text-[#7a5555]">
-          滑動滑鼠或觸控螢幕，操控小棕熊{couple.character2Name}捧著碗接住珍奶與愛心
+          滑動滑鼠或觸控螢幕，操控小狸貓{couple.character2Name}捧著碗接住珍奶與愛心
         </p>
 
         {/* Tabular Numerals Unboxed Stats */}
@@ -491,7 +485,7 @@ export const Level2Catcher: React.FC<Level2CatcherProps> = ({
           <div className="text-5xl mb-2 animate-bounce">💌</div>
           <h3 className="text-xl font-bold text-[#c9184a] mb-1">愛心滿滿！第二關通關</h3>
           <p className="text-xs text-[#7a5555] mb-4 max-w-xs leading-relaxed">
-            布布捧著碗接到了所有珍珠奶茶、洋芋片與愛意，滿意度突破 100 分！
+            豆豆捧著碗接到了所有珍珠奶茶、洋芋片與愛意，滿意度突破 100 分！
           </p>
 
           <div className="bg-pink-50 rounded-xl p-3 w-full max-w-xs mb-5 text-xs text-[#7a5555] flex justify-around tabular-nums font-semibold">

@@ -3,7 +3,7 @@ import { RotateCcw, ArrowRight, Sparkles, Clock, MoveHorizontal } from 'lucide-r
 import { CoupleProfile } from '../types/game';
 import { sound } from '../utils/audio';
 import { fireConfetti } from '../utils/confetti';
-import { DuduAvatar, BubuAvatar } from './BubuDuduAvatars';
+import { BunnyAvatar, TanukiAvatar } from './PairAvatars';
 
 interface CardItem {
   id: number;
@@ -37,8 +37,8 @@ export const Level1Memory: React.FC<Level1MemoryProps> = ({
   // Initialize deck matching the uploaded photos
   const initializeCards = () => {
     const rawDeck = [
-      { type: 'dudu', name: couple.character1Name },
-      { type: 'bubu', name: couple.character2Name },
+      { type: 'bunny', name: couple.character1Name },
+      { type: 'tanuki', name: couple.character2Name },
       { type: 'boba', symbol: '🧋', name: '珍珠奶茶' },
       { type: 'chips', symbol: '🥔', name: '脆洋芋片' },
       { type: 'cake', symbol: '🎂', name: '生日蛋糕' },
@@ -149,20 +149,20 @@ export const Level1Memory: React.FC<Level1MemoryProps> = ({
   };
 
   const renderCardContent = (card: CardItem) => {
-    if (card.type === 'dudu') {
+    if (card.type === 'bunny') {
       return (
         <div className="flex flex-col items-center justify-center p-0.5">
-          <DuduAvatar size={34} expression="tongue" />
+          <BunnyAvatar size={34} expression="tongue" />
           <span className="text-[10px] text-[#7a5555] font-bold mt-0.5 truncate max-w-full">
             {card.name}
           </span>
         </div>
       );
     }
-    if (card.type === 'bubu') {
+    if (card.type === 'tanuki') {
       return (
         <div className="flex flex-col items-center justify-center p-0.5">
-          <BubuAvatar size={34} expression="smile" />
+          <TanukiAvatar size={34} expression="smile" />
           <span className="text-[10px] text-[#7a5555] font-bold mt-0.5 truncate max-w-full">
             {card.name}
           </span>
