@@ -29,7 +29,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
         {couple.character1Name}和{couple.character2Name}的戀愛冒險三部曲
       </h1>
 
-      <p className="text-sm text-[#7a5555] leading-relaxed max-w-md mb-6">
+      <p className="text-sm text-[#7a5555] leading-relaxed max-w-md mb-4 sm:mb-6">
         今天{couple.character1Name}和{couple.character2Name}又鬧了點可愛的小彆扭～
         <br />
         一個氣鼓鼓嘟著嘴想吃洋芋片喝珍奶，一個著急地拿著零食想哄伴侶開心！
@@ -38,7 +38,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       </p>
 
       {/* Hero illustration card */}
-      <div className="w-full max-w-sm rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-200/50 mb-6 bg-gradient-to-b from-pink-100 to-rose-50 relative group">
+      <div className="w-full max-w-[230px] sm:max-w-sm rounded-3xl overflow-hidden border-4 border-white shadow-xl shadow-pink-200/50 mb-4 sm:mb-6 bg-gradient-to-b from-pink-100 to-rose-50 relative group">
         <img
           src={pairCover}
           alt="布丁和豆豆甜蜜下午茶"
@@ -55,7 +55,8 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       </div>
 
       {/* Characters Showcase with faithful SVGs */}
-      <div className="grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
+      {/* 手機上角色介紹與章節預覽排到「開始」按鈕下面，讓按鈕在第一屏就看得到 */}
+      <div className="order-2 sm:order-none grid grid-cols-2 gap-3 w-full max-w-sm mb-6">
         <div className="bg-white/90 p-3.5 rounded-2xl border-2 border-pink-200 shadow-sm flex flex-col items-center text-center">
           <div className="w-16 h-16 flex items-center justify-center mb-1">
             <BunnyAvatar size={60} expression="tongue" />
@@ -82,7 +83,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       </div>
 
       {/* Three Chapters Preview */}
-      <div className="w-full max-w-sm bg-white/70 rounded-2xl p-3.5 border border-pink-100 mb-6 text-left text-xs text-[#7a5555] space-y-1.5">
+      <div className="order-2 sm:order-none w-full max-w-sm bg-white/70 rounded-2xl p-3.5 border border-pink-100 mb-6 text-left text-xs text-[#7a5555] space-y-1.5">
         <div className="flex items-center gap-2">
           <span className="font-bold text-[#c9184a]">第一部</span>
           <span>·</span>
@@ -101,7 +102,7 @@ export const TitleMenu: React.FC<TitleMenuProps> = ({
       </div>
 
       {/* Action Buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm">
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm mb-6 sm:mb-0">
         <button
           onClick={onStartGame}
           className="w-full sm:w-auto flex-1 py-3 px-6 bg-gradient-to-r from-[#ff758f] to-[#ff4d6d] text-white font-bold rounded-2xl shadow-lg shadow-pink-400/30 hover:shadow-pink-400/50 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 text-base"
